@@ -1,0 +1,1149 @@
+<?xml version="1.0"?>
+<AlteryxDocument yxmdVer="11.7">
+  <Nodes>
+    <Node ToolID="41">
+      <GuiSettings Plugin="AlteryxGuiToolkit.Questions.Tab.Tab">
+        <Position x="0" y="0" width="59" height="59" />
+      </GuiSettings>
+      <Properties>
+        <Configuration />
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+    </Node>
+    <Node ToolID="72">
+      <GuiSettings Plugin="AlteryxGuiToolkit.ToolContainer.ToolContainer">
+        <Position x="29" y="10" width="217" height="160" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Caption>Download HTML source</Caption>
+          <Style TextColor="#314c4a" FillColor="#ffffff" BorderColor="#314c4a" Transparency="25" Margin="25" />
+          <Disabled value="False" />
+          <Folded value="False" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <ChildNodes>
+        <Node ToolID="1">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.TextInput.TextInput">
+            <Position x="54" y="54" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <NumRows value="1" />
+              <Fields>
+                <Field name="URL" />
+              </Fields>
+              <Data>
+                <r>
+                  <c>https://en.wikipedia.org/wiki/List_of_World_Heritage_in_Danger</c>
+                </r>
+              </Data>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>URL</AnnotationText>
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+            <MetaInfo connection="Output">
+              <RecordInfo>
+                <Field name="URL" size="62" source="TextInput:" type="String" />
+              </RecordInfo>
+            </MetaInfo>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxTextInput" />
+        </Node>
+        <Node ToolID="2">
+          <GuiSettings Plugin="AlteryxConnectorGui.Download.Download">
+            <Position x="162" y="54" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <URLField>URL</URLField>
+              <OutputMode>String</OutputMode>
+              <CodePage>65001</CodePage>
+              <EncodeURLs value="True" />
+              <Headers>
+                <NameValues />
+                <Fields orderChanged="False">
+                  <Field name="URL" selected="False" />
+                  <Field name="*Unknown" selected="False" />
+                </Fields>
+              </Headers>
+              <Payload>
+                <HTTPAction>GET</HTTPAction>
+                <QueryStringBodyMode>Compose</QueryStringBodyMode>
+                <ComposeNameValues />
+                <ComposeFields orderChanged="False">
+                  <Field name="URL" selected="False" />
+                  <Field name="*Unknown" selected="False" />
+                </ComposeFields>
+              </Payload>
+              <UserName />
+              <Password />
+              <numConnections>2</numConnections>
+              <Timeout>600</Timeout>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>HTML
+source</AnnotationText>
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+            <MetaInfo connection="Output">
+              <RecordInfo>
+                <Field name="URL" size="62" source="TextInput:" type="String" />
+                <Field name="DownloadData" size="1073741823" source="Download" type="V_WString" />
+                <Field name="DownloadHeaders" size="2147483647" source="Download" type="V_String" />
+              </RecordInfo>
+            </MetaInfo>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxConnectorEngine.dll" EngineDllEntryPoint="AlteryxDownload" />
+        </Node>
+      </ChildNodes>
+    </Node>
+    <Node ToolID="75">
+      <GuiSettings Plugin="AlteryxGuiToolkit.ToolContainer.ToolContainer">
+        <Position x="30" y="318" width="230" height="175" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Caption>Select Table(s) to Keep</Caption>
+          <Style TextColor="#314c4a" FillColor="#ffffff" BorderColor="#314c4a" Transparency="25" Margin="25" />
+          <Disabled value="False" />
+          <Folded value="False" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <ChildNodes>
+        <Node ToolID="40">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.Filter.Filter">
+            <Position x="163" y="362" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Mode>Simple</Mode>
+              <Simple>
+                <Field>Data26</Field>
+                <Operator>IsNotNull</Operator>
+              </Simple>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Delete nulls</AnnotationText>
+              <DefaultAnnotationText>!IsNull([Data26])</DefaultAnnotationText>
+              <Left value="False" />
+            </Annotation>
+            <MetaInfo connection="True">
+              <RecordInfo>
+                <Field name="RecordID" source="RecordID: Starting Value=1" type="Int32" />
+                <Field name="DownloadHeaders" size="2147483647" source="Formula: [_CurrentField_]" type="V_String" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data2" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data21" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data22" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data23" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data24" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data25" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data26" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data27" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data28" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+              </RecordInfo>
+              <SortInfo>
+                <Field field="RecordID" order="Asc" />
+              </SortInfo>
+            </MetaInfo>
+            <MetaInfo connection="False">
+              <RecordInfo>
+                <Field name="RecordID" source="RecordID: Starting Value=1" type="Int32" />
+                <Field name="DownloadHeaders" size="2147483647" source="Formula: [_CurrentField_]" type="V_String" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data2" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data21" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data22" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data23" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data24" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data25" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data26" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data27" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data28" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+              </RecordInfo>
+              <SortInfo>
+                <Field field="RecordID" order="Asc" />
+              </SortInfo>
+            </MetaInfo>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFilter" />
+        </Node>
+        <Node ToolID="43">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.Filter.Filter">
+            <Position x="55" y="362" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Mode>Simple</Mode>
+              <Simple>
+                <Field>RecordID</Field>
+                <Operator>&lt;=</Operator>
+                <Operands>
+                  <Operand>57</Operand>
+                </Operands>
+              </Simple>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText><![CDATA[select only the first table of the Wikipedia Page
+]]></AnnotationText>
+              <DefaultAnnotationText>[RecordID] &lt;= 57</DefaultAnnotationText>
+              <Left value="False" />
+            </Annotation>
+            <MetaInfo connection="True">
+              <RecordInfo>
+                <Field name="RecordID" source="RecordID: Starting Value=1" type="Int32" />
+                <Field name="DownloadHeaders" size="2147483647" source="Formula: [_CurrentField_]" type="V_String" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data2" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data21" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data22" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data23" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data24" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data25" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data26" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data27" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data28" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+              </RecordInfo>
+              <SortInfo>
+                <Field field="RecordID" order="Asc" />
+              </SortInfo>
+            </MetaInfo>
+            <MetaInfo connection="False">
+              <RecordInfo>
+                <Field name="RecordID" source="RecordID: Starting Value=1" type="Int32" />
+                <Field name="DownloadHeaders" size="2147483647" source="Formula: [_CurrentField_]" type="V_String" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data2" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data21" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data22" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data23" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data24" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data25" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data26" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data27" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data28" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+              </RecordInfo>
+              <SortInfo>
+                <Field field="RecordID" order="Asc" />
+              </SortInfo>
+            </MetaInfo>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFilter" />
+        </Node>
+      </ChildNodes>
+    </Node>
+    <Node ToolID="80">
+      <GuiSettings Plugin="AlteryxGuiToolkit.ToolContainer.ToolContainer">
+        <Position x="1026" y="318" width="313" height="188" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Caption>Browse Table and Create Points on Map</Caption>
+          <Style TextColor="#314c4a" FillColor="#ffffff" BorderColor="#314c4a" Transparency="25" Margin="25" />
+          <Disabled value="False" />
+          <Folded value="False" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <ChildNodes>
+        <Node ToolID="68">
+          <GuiSettings Plugin="AlteryxSpatialPluginsGui.CreatePoints.CreatePoints">
+            <Position x="1051" y="362" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Fields fieldX="Longitude" fieldY="Latitude" />
+              <Mode>Double</Mode>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+            <MetaInfo connection="Output">
+              <RecordInfo>
+                <Field name="Name" size="1073741823" source="Formula: REGEX_Replace([Data21], '&lt;/th&gt;', '')" type="V_WString" />
+                <Field name="crit" size="1073741823" source="Formula: REGEX_Replace([Data23], ':(.*)', '')" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="yins" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field name="yend" size="1073741823" source="Formula: REGEX_Replace([Data26], '\D(.*)','')" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Reason" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2222" name="Longitude" source="TextToColumns: Parsed from Data2222" type="Double" />
+                <Field description="TextToColumns: Parsed from Data2222" name="Latitude" source="TextToColumns: Parsed from Data2222" type="Double" />
+                <Field name="Centroid" size="2147483647" source="CreatePoints: x=Longitude y=Latitude" type="SpatialObj" />
+              </RecordInfo>
+            </MetaInfo>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxSpatialPluginsEngine.dll" EngineDllEntryPoint="AlteryxCreatePoints" />
+        </Node>
+        <Node ToolID="70">
+          <GuiSettings Plugin="AlteryxSpatialPluginsGui.ReportMap.ReportMap">
+            <Position x="1159" y="362" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <TemporaryFileLocationXML>C:\Users\ROBBIN~1\AppData\Local\Temp\Engine_13668_f40bb6caa6414f8b84d17161beb9393c_\Engine_14076_58e7f971515b4f49892f3a44b4e5d484_.xml</TemporaryFileLocationXML>
+              <IsMetric value="False" />
+              <ImageWidth>8</ImageWidth>
+              <ImageHeight>6</ImageHeight>
+              <ImageResolution>1</ImageResolution>
+              <ReferenceMap>Latest:CloudMade</ReferenceMap>
+              <BackgroundColor>#fdfeff</BackgroundColor>
+              <DropShadow>False</DropShadow>
+              <ScaleUnits>Kilometers</ScaleUnits>
+              <ExpandExtent>10</ExpandExtent>
+              <MinimumWidth>0.5</MinimumWidth>
+              <DataConnections>
+                <DataConnection name="#1">
+                  <ConnectionType>IncomingConnection</ConnectionType>
+                  <Connection>#1</Connection>
+                  <FileName />
+                  <SpatialObj>Centroid</SpatialObj>
+                  <GroupField />
+                  <ThemeField>crit</ThemeField>
+                  <LabelField />
+                </DataConnection>
+              </DataConnections>
+              <Layers>
+                <Layer name="1" order="0">
+                  <LayerType>Points</LayerType>
+                  <isBaseLayer value="False" />
+                  <isReorderedBaseLayer value="False" />
+                  <isRestlyedBaseLayer value="False" />
+                  <baseLabelOverriden value="False" />
+                  <isThemeLayer value="False" />
+                  <DisplayName>World Heritage List</DisplayName>
+                  <DataConnection>#1</DataConnection>
+                  <ShowInLegend value="True" />
+                  <ZoomToLayer value="True" />
+                  <Disable value="False" />
+                  <PointStyle StockPointStyle="triangle_down" />
+                  <ThemeStyle ColorMethod="Map" EndColor="#ff0000" ManualTiles="" NoneSpecificValuesAction="Color" NumTiles="5" SpecificValues="" StartColor="#0000ff" TileMethod="IndividualValue" UniqueColors="#191970,#dcdcdc,#cd5c5c,#9acd32,#c0c0c0,#ffff00,#c0c0c0,#ee82ee,#ffd700,#ff0000,#0000ff,#008000" UpperCutoffIncludedExcluded="Excluded" />
+                  <LabelStyle Disabled="false" Position="ur" />
+                </Layer>
+                <Layer name="Base Layers - Points" order="1">
+                  <DisplayName>Base Layers - Points</DisplayName>
+                  <DataConnection />
+                  <LayerType>Placeholder</LayerType>
+                  <ShowLabel value="False" />
+                </Layer>
+                <Layer name="Base Layers - Lines" order="2">
+                  <DisplayName>Base Layers - Lines</DisplayName>
+                  <DataConnection />
+                  <LayerType>Placeholder</LayerType>
+                  <ShowLabel value="False" />
+                </Layer>
+                <Layer name="Base Layers - Polygons" order="3">
+                  <DisplayName>Base Layers - Polygons</DisplayName>
+                  <DataConnection />
+                  <LayerType>Placeholder</LayerType>
+                  <ShowLabel value="False" />
+                </Layer>
+              </Layers>
+              <Legend>
+                <LegendStyle Position="Right" UseCommaSeparators="false" />
+              </Legend>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+            <MetaInfo connection="Output">
+              <RecordInfo>
+                <Field name="Map" size="2147483647" source="Report:Map:" type="V_String" />
+                <Field name="BoundingRect" size="2147483647" source="Map:" type="SpatialObj" />
+              </RecordInfo>
+            </MetaInfo>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxSpatialPluginsEngine.dll" EngineDllEntryPoint="AlteryxReportMap" />
+        </Node>
+        <Node ToolID="71">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.BrowseV2.BrowseV2">
+            <Position x="1255" y="362" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <TempFile>C:\Users\ROBBIN~1\AppData\Local\Temp\Engine_13668_f40bb6caa6414f8b84d17161beb9393c_\Engine_14076_8884e113b612421c8009a06306595cf0_.yxdb</TempFile>
+              <TempFileDataProfiling />
+              <Layout>
+                <ViewMode>Single</ViewMode>
+                <ViewSize value="100" />
+                <View1>
+                  <DefaultTab>Report</DefaultTab>
+                  <Hints>
+                    <Map>
+                      <BaseMap>Latest:CloudMade</BaseMap>
+                    </Map>
+                    <Table />
+                  </Hints>
+                </View1>
+                <View2 />
+              </Layout>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxBrowseV2" />
+        </Node>
+        <Node ToolID="79">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.BrowseV2.BrowseV2">
+            <Position x="1255" y="422" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <TempFile>C:\Users\ROBBIN~1\AppData\Local\Temp\Engine_13668_f40bb6caa6414f8b84d17161beb9393c_\Engine_14076_a905598e940244ffb172d78e041a82e1_.yxdb</TempFile>
+              <TempFileDataProfiling />
+              <Layout>
+                <ViewMode>Single</ViewMode>
+                <ViewSize value="100" />
+                <View1>
+                  <DefaultTab>Map</DefaultTab>
+                  <Hints>
+                    <Map>
+                      <BaseMap>Latest:CloudMade</BaseMap>
+                    </Map>
+                    <Table />
+                  </Hints>
+                </View1>
+                <View2 />
+              </Layout>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxBrowseV2" />
+        </Node>
+      </ChildNodes>
+    </Node>
+    <Node ToolID="76">
+      <GuiSettings Plugin="AlteryxGuiToolkit.ToolContainer.ToolContainer">
+        <Position x="330" y="318" width="225" height="144" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Caption>Create Clean Columns</Caption>
+          <Style TextColor="#314c4a" FillColor="#ffffff" BorderColor="#314c4a" Transparency="25" Margin="25" />
+          <Disabled value="False" />
+          <Folded value="False" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <ChildNodes>
+        <Node ToolID="34">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+            <Position x="427" y="362" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <FormulaFields>
+                <FormulaField expression="REGEX_Replace([Data21], '&lt;/th&gt;', '')" field="Name" size="1073741823" type="V_WString" />
+                <FormulaField expression="REGEX_Replace([Data23], ':(.*)', '')" field="crit" size="1073741823" type="V_WString" />
+                <FormulaField expression="REGEX_Replace([Data26], '\D(.*)','')" field="yend" size="1073741823" type="V_WString" />
+              </FormulaFields>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText><![CDATA[clean up columns ]]></AnnotationText>
+              <DefaultAnnotationText>Name = REGEX_Replace([Data21], '&lt;/th&gt;', '')
+crit = REGEX_Replace([Data23], ':(.*...</DefaultAnnotationText>
+              <Left value="False" />
+            </Annotation>
+            <MetaInfo connection="Output">
+              <RecordInfo>
+                <Field name="RecordID" source="Formula: IF [_CurrentFieldName_] IN(&quot;RecordID&quot;,&quot;Data2&quot;,&quot;Data21&quot;,&quot;Data22&quot;,&quot;Data23&quot;,&quot;Data24&quot;,&quot;Data25&quot;,&quot;Data26&quot;,&quot;Data27&quot;,&quot;Data28&quot;) THEN   &#xA;       IF IsNull([_CurrentField_]) THEN &#xA;	    IF ( [_CurrentFieldType_] IN ('Byte', 'Int16', 'Int32', 'Int64', 'Float', 'Double', 'FixedDecimal')) THEN&#xA;       	0&#xA;    	    ELSE [_CurrentField_]&#xA;	    ENDIF&#xA;	ELSE [_CurrentField_]&#xA;	ENDIF&#xA;    ELSE [_CurrentField_]&#xA;    ENDIF" type="Int32" />
+                <Field name="DownloadHeaders" size="2147483647" source="Formula: [_CurrentField_]" type="V_String" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data2" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data21" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data22" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data23" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data24" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data25" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data26" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data27" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data28" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field name="Name" size="1073741823" source="Formula: REGEX_Replace([Data21], '&lt;/th&gt;', '')" type="V_WString" />
+                <Field name="crit" size="1073741823" source="Formula: REGEX_Replace([Data23], ':(.*)', '')" type="V_WString" />
+                <Field name="yend" size="1073741823" source="Formula: REGEX_Replace([Data26], '\D(.*)','')" type="V_WString" />
+              </RecordInfo>
+            </MetaInfo>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+        </Node>
+        <Node ToolID="45">
+          <GuiSettings>
+            <Position x="355" y="362" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Value name="List Box (11)">"RecordID","Data2","Data21","Data22","Data23","Data24","Data25","Data26","Data27","Data28"</Value>
+              <Value name="Check Box (84)">True</Value>
+              <Value name="Check Box (117)">True</Value>
+              <Value name="Check Box (15)">True</Value>
+              <Value name="Check Box (109)">True</Value>
+              <Value name="Check Box (122)">False</Value>
+              <Value name="Check Box (53)">False</Value>
+              <Value name="Check Box (58)">False</Value>
+              <Value name="Check Box (70)">False</Value>
+              <Value name="Check Box (77)">False</Value>
+              <Value name="Drop Down (81)">upper</Value>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+            <Dependencies>
+              <Implicit />
+            </Dependencies>
+            <MetaInfo connection="Output26">
+              <RecordInfo>
+                <Field name="RecordID" source="Formula: IF [_CurrentFieldName_] IN(&quot;RecordID&quot;,&quot;Data2&quot;,&quot;Data21&quot;,&quot;Data22&quot;,&quot;Data23&quot;,&quot;Data24&quot;,&quot;Data25&quot;,&quot;Data26&quot;,&quot;Data27&quot;,&quot;Data28&quot;) THEN   &#xA;       IF IsNull([_CurrentField_]) THEN &#xA;	    IF ( [_CurrentFieldType_] IN ('Byte', 'Int16', 'Int32', 'Int64', 'Float', 'Double', 'FixedDecimal')) THEN&#xA;       	0&#xA;    	    ELSE [_CurrentField_]&#xA;	    ENDIF&#xA;	ELSE [_CurrentField_]&#xA;	ENDIF&#xA;    ELSE [_CurrentField_]&#xA;    ENDIF" type="Int32" />
+                <Field name="DownloadHeaders" size="2147483647" source="Formula: [_CurrentField_]" type="V_String" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data2" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data21" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data22" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data23" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data24" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data25" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data26" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data27" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data28" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+              </RecordInfo>
+            </MetaInfo>
+          </Properties>
+          <EngineSettings Macro="Cleanse.yxmc" />
+        </Node>
+      </ChildNodes>
+    </Node>
+    <Node ToolID="77">
+      <GuiSettings Plugin="AlteryxGuiToolkit.ToolContainer.ToolContainer">
+        <Position x="618" y="318" width="361" height="128" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Caption>Parse out Longitude and Latitude</Caption>
+          <Style TextColor="#314c4a" FillColor="#ffffff" BorderColor="#314c4a" Transparency="25" Margin="25" />
+          <Disabled value="False" />
+          <Folded value="False" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <ChildNodes>
+        <Node ToolID="67">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.AlteryxSelect.AlteryxSelect">
+            <Position x="895" y="362" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <OrderChanged value="True" />
+              <CommaDecimal value="False" />
+              <SelectFields>
+                <SelectField field="RecordID" selected="False" />
+                <SelectField field="DownloadHeaders" selected="False" />
+                <SelectField field="Data2" selected="False" />
+                <SelectField field="Data21" selected="False" />
+                <SelectField field="Data22" selected="False" />
+                <SelectField field="Name" selected="True" />
+                <SelectField field="crit" selected="True" />
+                <SelectField field="Data23" selected="False" />
+                <SelectField field="Data24" selected="False" />
+                <SelectField field="Data25" selected="True" rename="yins" />
+                <SelectField field="Data26" selected="False" />
+                <SelectField field="yend" selected="True" />
+                <SelectField field="Data27" selected="True" rename="Reason" />
+                <SelectField field="Data28" selected="False" />
+                <SelectField field="Data221" selected="False" />
+                <SelectField field="Data222" selected="False" />
+                <SelectField field="Data2221" selected="False" />
+                <SelectField field="Data2222" selected="False" />
+                <SelectField field="Data22221" selected="False" />
+                <SelectField field="Data22223" selected="True" rename="Longitude" type="Double" size="8" />
+                <SelectField field="Data22222" selected="True" rename="Latitude" type="Double" size="8" />
+                <SelectField field="Data22224" selected="False" />
+                <SelectField field="Data261" selected="False" />
+                <SelectField field="Data262" selected="False" />
+                <SelectField field="Data263" selected="False" />
+                <SelectField field="Data22211" selected="False" />
+                <SelectField field="Data22212" selected="False" rename="Latitude" type="V_String" size="500000" />
+                <SelectField field="Data22213" selected="False" rename="Longitude" type="V_String" size="500000" />
+                <SelectField field="Latitude" selected="False" type="V_String" size="500000" />
+                <SelectField field="Longitude" selected="False" type="V_String" size="500000" />
+                <SelectField field="*Unknown" selected="True" />
+              </SelectFields>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+            <MetaInfo connection="Output">
+              <RecordInfo>
+                <Field name="Name" size="1073741823" source="Formula: REGEX_Replace([Data21], '&lt;/th&gt;', '')" type="V_WString" />
+                <Field name="crit" size="1073741823" source="Formula: REGEX_Replace([Data23], ':(.*)', '')" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="yins" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field name="yend" size="1073741823" source="Formula: REGEX_Replace([Data26], '\D(.*)','')" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Reason" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2222" name="Longitude" source="TextToColumns: Parsed from Data2222" type="Double" />
+                <Field description="TextToColumns: Parsed from Data2222" name="Latitude" source="TextToColumns: Parsed from Data2222" type="Double" />
+              </RecordInfo>
+            </MetaInfo>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxSelect" />
+        </Node>
+        <Node ToolID="35">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.TextToColumns.TextToColumns">
+            <Position x="643" y="362" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Field>Data22</Field>
+              <NumFields value="2" />
+              <ErrorHandling>Last</ErrorHandling>
+              <RootName>Data22</RootName>
+              <Delimeters value="/" />
+              <Flags value="0" />
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+            <MetaInfo connection="Output">
+              <RecordInfo>
+                <Field name="RecordID" source="Formula: IF [_CurrentFieldName_] IN(&quot;RecordID&quot;,&quot;Data2&quot;,&quot;Data21&quot;,&quot;Data22&quot;,&quot;Data23&quot;,&quot;Data24&quot;,&quot;Data25&quot;,&quot;Data26&quot;,&quot;Data27&quot;,&quot;Data28&quot;) THEN   &#xA;       IF IsNull([_CurrentField_]) THEN &#xA;	    IF ( [_CurrentFieldType_] IN ('Byte', 'Int16', 'Int32', 'Int64', 'Float', 'Double', 'FixedDecimal')) THEN&#xA;       	0&#xA;    	    ELSE [_CurrentField_]&#xA;	    ENDIF&#xA;	ELSE [_CurrentField_]&#xA;	ENDIF&#xA;    ELSE [_CurrentField_]&#xA;    ENDIF" type="Int32" />
+                <Field name="DownloadHeaders" size="2147483647" source="Formula: [_CurrentField_]" type="V_String" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data2" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data21" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data22" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data23" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data24" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data25" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data26" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data27" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data28" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field name="Name" size="1073741823" source="Formula: REGEX_Replace([Data21], '&lt;/th&gt;', '')" type="V_WString" />
+                <Field name="crit" size="1073741823" source="Formula: REGEX_Replace([Data23], ':(.*)', '')" type="V_WString" />
+                <Field name="yend" size="1073741823" source="Formula: REGEX_Replace([Data26], '\D(.*)','')" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data22" name="Data221" size="500000" source="TextToColumns: Parsed from Data22" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data22" name="Data222" size="500000" source="TextToColumns: Parsed from Data22" type="V_WString" />
+              </RecordInfo>
+            </MetaInfo>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxTextToColumns" />
+        </Node>
+        <Node ToolID="36">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.TextToColumns.TextToColumns">
+            <Position x="727" y="362" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Field>Data222</Field>
+              <NumFields value="2" />
+              <ErrorHandling>Last</ErrorHandling>
+              <RootName>Data222</RootName>
+              <Delimeters value="/" />
+              <Flags value="0" />
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+            <MetaInfo connection="Output">
+              <RecordInfo>
+                <Field name="RecordID" source="Formula: IF [_CurrentFieldName_] IN(&quot;RecordID&quot;,&quot;Data2&quot;,&quot;Data21&quot;,&quot;Data22&quot;,&quot;Data23&quot;,&quot;Data24&quot;,&quot;Data25&quot;,&quot;Data26&quot;,&quot;Data27&quot;,&quot;Data28&quot;) THEN   &#xA;       IF IsNull([_CurrentField_]) THEN &#xA;	    IF ( [_CurrentFieldType_] IN ('Byte', 'Int16', 'Int32', 'Int64', 'Float', 'Double', 'FixedDecimal')) THEN&#xA;       	0&#xA;    	    ELSE [_CurrentField_]&#xA;	    ENDIF&#xA;	ELSE [_CurrentField_]&#xA;	ENDIF&#xA;    ELSE [_CurrentField_]&#xA;    ENDIF" type="Int32" />
+                <Field name="DownloadHeaders" size="2147483647" source="Formula: [_CurrentField_]" type="V_String" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data2" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data21" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data22" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data23" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data24" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data25" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data26" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data27" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data28" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field name="Name" size="1073741823" source="Formula: REGEX_Replace([Data21], '&lt;/th&gt;', '')" type="V_WString" />
+                <Field name="crit" size="1073741823" source="Formula: REGEX_Replace([Data23], ':(.*)', '')" type="V_WString" />
+                <Field name="yend" size="1073741823" source="Formula: REGEX_Replace([Data26], '\D(.*)','')" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data22" name="Data221" size="500000" source="TextToColumns: Parsed from Data22" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data22" name="Data222" size="500000" source="TextToColumns: Parsed from Data22" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data222" name="Data2221" size="500000" source="TextToColumns: Parsed from Data222" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data222" name="Data2222" size="500000" source="TextToColumns: Parsed from Data222" type="V_WString" />
+              </RecordInfo>
+            </MetaInfo>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxTextToColumns" />
+        </Node>
+        <Node ToolID="37">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.TextToColumns.TextToColumns">
+            <Position x="811" y="362" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Field>Data2222</Field>
+              <NumFields value="4" />
+              <ErrorHandling>Last</ErrorHandling>
+              <RootName>Data2222</RootName>
+              <Delimeters value="\s" />
+              <Flags value="0" />
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+            <MetaInfo connection="Output">
+              <RecordInfo>
+                <Field name="RecordID" source="Formula: IF [_CurrentFieldName_] IN(&quot;RecordID&quot;,&quot;Data2&quot;,&quot;Data21&quot;,&quot;Data22&quot;,&quot;Data23&quot;,&quot;Data24&quot;,&quot;Data25&quot;,&quot;Data26&quot;,&quot;Data27&quot;,&quot;Data28&quot;) THEN   &#xA;       IF IsNull([_CurrentField_]) THEN &#xA;	    IF ( [_CurrentFieldType_] IN ('Byte', 'Int16', 'Int32', 'Int64', 'Float', 'Double', 'FixedDecimal')) THEN&#xA;       	0&#xA;    	    ELSE [_CurrentField_]&#xA;	    ENDIF&#xA;	ELSE [_CurrentField_]&#xA;	ENDIF&#xA;    ELSE [_CurrentField_]&#xA;    ENDIF" type="Int32" />
+                <Field name="DownloadHeaders" size="2147483647" source="Formula: [_CurrentField_]" type="V_String" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data2" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data21" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data22" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data23" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data24" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data25" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data26" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data27" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data28" size="500000" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field name="Name" size="1073741823" source="Formula: REGEX_Replace([Data21], '&lt;/th&gt;', '')" type="V_WString" />
+                <Field name="crit" size="1073741823" source="Formula: REGEX_Replace([Data23], ':(.*)', '')" type="V_WString" />
+                <Field name="yend" size="1073741823" source="Formula: REGEX_Replace([Data26], '\D(.*)','')" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data22" name="Data221" size="500000" source="TextToColumns: Parsed from Data22" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data22" name="Data222" size="500000" source="TextToColumns: Parsed from Data22" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data222" name="Data2221" size="500000" source="TextToColumns: Parsed from Data222" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data222" name="Data2222" size="500000" source="TextToColumns: Parsed from Data222" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2222" name="Data22221" size="500000" source="TextToColumns: Parsed from Data2222" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2222" name="Data22222" size="500000" source="TextToColumns: Parsed from Data2222" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2222" name="Data22223" size="500000" source="TextToColumns: Parsed from Data2222" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2222" name="Data22224" size="500000" source="TextToColumns: Parsed from Data2222" type="V_WString" />
+              </RecordInfo>
+            </MetaInfo>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxTextToColumns" />
+        </Node>
+      </ChildNodes>
+    </Node>
+    <Node ToolID="74">
+      <GuiSettings Plugin="AlteryxGuiToolkit.ToolContainer.ToolContainer">
+        <Position x="737" y="10" width="383" height="144" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Caption>Parse out HTML Table Data</Caption>
+          <Style TextColor="#314c4a" FillColor="#ffffff" BorderColor="#314c4a" Transparency="25" Margin="25" />
+          <Disabled value="False" />
+          <Folded value="False" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <ChildNodes>
+        <Node ToolID="22">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.TextToColumns.TextToColumns">
+            <Position x="762" y="54.00001" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Field>Data2</Field>
+              <NumFields value="1" />
+              <Delimeters value="~" />
+              <Flags value="16" />
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>split rows by ~</AnnotationText>
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+            <MetaInfo connection="Output">
+              <RecordInfo>
+                <Field name="DownloadHeaders" size="2147483647" source="Formula: [_CurrentField_]" type="V_String" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data2" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+              </RecordInfo>
+            </MetaInfo>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxTextToColumns" />
+        </Node>
+        <Node ToolID="25">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.TextToColumns.TextToColumns">
+            <Position x="882" y="54" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Field>Data2</Field>
+              <NumFields value="8" />
+              <ErrorHandling>Last</ErrorHandling>
+              <RootName>Data2</RootName>
+              <Delimeters value="|" />
+              <Flags value="16" />
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>split columns by |</AnnotationText>
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+            <MetaInfo connection="Output">
+              <RecordInfo>
+                <Field name="DownloadHeaders" size="2147483647" source="Formula: [_CurrentField_]" type="V_String" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data2" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data21" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data22" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data23" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data24" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data25" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data26" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data27" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data28" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+              </RecordInfo>
+            </MetaInfo>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxTextToColumns" />
+        </Node>
+        <Node ToolID="42">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.RecordID.RecordID">
+            <Position x="1014" y="54" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <FieldName>RecordID</FieldName>
+              <StartValue>1</StartValue>
+              <FieldType>Int32</FieldType>
+              <FieldSize>6</FieldSize>
+              <Position>0</Position>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>add record id</AnnotationText>
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+            <MetaInfo connection="Output">
+              <RecordInfo>
+                <Field name="RecordID" source="RecordID: Starting Value=1" type="Int32" />
+                <Field name="DownloadHeaders" size="2147483647" source="Formula: [_CurrentField_]" type="V_String" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data2" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data21" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data22" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data23" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data24" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data25" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data26" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data27" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+                <Field description="TextToColumns: Parsed from Data2" name="Data28" size="500000" source="TextToColumns: Parsed from Data2" type="V_WString" />
+              </RecordInfo>
+              <SortInfo>
+                <Field field="RecordID" order="Asc" />
+              </SortInfo>
+            </MetaInfo>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxRecordID" />
+        </Node>
+      </ChildNodes>
+    </Node>
+    <Node ToolID="73">
+      <GuiSettings Plugin="AlteryxGuiToolkit.ToolContainer.ToolContainer">
+        <Position x="329" y="9.999962" width="344" height="220" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Caption>Replace HTML Table Tags for Parsing out data</Caption>
+          <Style TextColor="#314c4a" FillColor="#ffffff" BorderColor="#314c4a" Transparency="25" Margin="25" />
+          <Disabled value="False" />
+          <Folded value="False" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <ChildNodes>
+        <Node ToolID="17">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+            <Position x="462" y="54" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <FormulaFields>
+                <FormulaField expression="REGEX_Replace(&#xA;  DownloadData,&#xA;  '&lt;[!fiohldpMNmcsbtua][^&gt;]*&gt;|&lt;\/[^t][^&gt;]*&gt;|&lt;\/title&gt;|&lt;\/table&gt;|&amp;[a-z]+;',&#xA;  ''&#xA;)" field="Data2" size="500000" type="V_WString" />
+                <FormulaField expression="Replace(Replace(Data2,'&lt;/tr&gt;','~'),'&lt;/td&gt;','|')" field="Data2" size="500000" type="V_WString" />
+              </FormulaFields>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Keep 
+/tr /td
+tags
+replace:
+&lt;/tr&gt;','~',
+&lt;/td&gt;','|'</AnnotationText>
+              <DefaultAnnotationText>Data2 = REGEX_Replace(
+  DownloadData,
+  '&lt;[!fiohldpMNmcsbtua][^&gt;]*&gt;|&lt;\/[^t][^&gt;]...</DefaultAnnotationText>
+              <Left value="False" />
+            </Annotation>
+            <MetaInfo connection="Output">
+              <RecordInfo>
+                <Field name="URL" size="62" source="Formula: [_CurrentField_]" type="String" />
+                <Field name="DownloadData" size="1073741823" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field name="DownloadHeaders" size="2147483647" source="Formula: [_CurrentField_]" type="V_String" />
+                <Field name="Data2" size="500000" source="Formula: Replace(Replace(Data2,'&lt;/tr&gt;','~'),'&lt;/td&gt;','|')" type="V_WString" />
+              </RecordInfo>
+            </MetaInfo>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+        </Node>
+        <Node ToolID="21">
+          <GuiSettings>
+            <Position x="354" y="53.99996" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Value name="List Box (11)">"DownloadData"</Value>
+              <Value name="Check Box (84)">False</Value>
+              <Value name="Check Box (117)">False</Value>
+              <Value name="Check Box (15)">False</Value>
+              <Value name="Check Box (109)">True</Value>
+              <Value name="Check Box (122)">False</Value>
+              <Value name="Check Box (53)">False</Value>
+              <Value name="Check Box (58)">False</Value>
+              <Value name="Check Box (70)">False</Value>
+              <Value name="Check Box (77)">False</Value>
+              <Value name="Drop Down (81)">upper</Value>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Remove
+CrLF,tabs</AnnotationText>
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+            <MetaInfo connection="Output26">
+              <RecordInfo>
+                <Field name="URL" size="62" source="Formula: [_CurrentField_]" type="String" />
+                <Field name="DownloadData" size="1073741823" source="Formula: [_CurrentField_]" type="V_WString" />
+                <Field name="DownloadHeaders" size="2147483647" source="Formula: [_CurrentField_]" type="V_String" />
+              </RecordInfo>
+            </MetaInfo>
+          </Properties>
+          <EngineSettings Macro="Cleanse.yxmc" />
+        </Node>
+        <Node ToolID="24">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.AlteryxSelect.AlteryxSelect">
+            <Position x="558" y="54" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <OrderChanged value="False" />
+              <CommaDecimal value="False" />
+              <SelectFields>
+                <SelectField field="URL" selected="False" />
+                <SelectField field="DownloadData" selected="False" />
+                <SelectField field="*Unknown" selected="True" />
+              </SelectFields>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Remove URL + download data</AnnotationText>
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+            <MetaInfo connection="Output">
+              <RecordInfo>
+                <Field name="DownloadHeaders" size="2147483647" source="Formula: [_CurrentField_]" type="V_String" />
+                <Field name="Data2" size="500000" source="Formula: Replace(Replace(Data2,'&lt;/tr&gt;','~'),'&lt;/td&gt;','|')" type="V_WString" />
+              </RecordInfo>
+            </MetaInfo>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxSelect" />
+        </Node>
+      </ChildNodes>
+    </Node>
+  </Nodes>
+  <Connections>
+    <Connection>
+      <Origin ToolID="1" Connection="Output" />
+      <Destination ToolID="2" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="2" Connection="Output" />
+      <Destination ToolID="21" Connection="Input2" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="40" Connection="True" />
+      <Destination ToolID="45" Connection="Input2" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="43" Connection="True" />
+      <Destination ToolID="40" Connection="Input" />
+    </Connection>
+    <Connection name="#1">
+      <Origin ToolID="68" Connection="Output" />
+      <Destination ToolID="70" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="68" Connection="Output" />
+      <Destination ToolID="79" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="70" Connection="Output" />
+      <Destination ToolID="71" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="34" Connection="Output" />
+      <Destination ToolID="35" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="45" Connection="Output26" />
+      <Destination ToolID="34" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="67" Connection="Output" />
+      <Destination ToolID="68" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="35" Connection="Output" />
+      <Destination ToolID="36" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="36" Connection="Output" />
+      <Destination ToolID="37" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="37" Connection="Output" />
+      <Destination ToolID="67" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="22" Connection="Output" />
+      <Destination ToolID="25" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="25" Connection="Output" />
+      <Destination ToolID="42" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="42" Connection="Output" />
+      <Destination ToolID="43" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="17" Connection="Output" />
+      <Destination ToolID="24" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="21" Connection="Output26" />
+      <Destination ToolID="17" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="24" Connection="Output" />
+      <Destination ToolID="22" Connection="Input" />
+    </Connection>
+  </Connections>
+  <Properties>
+    <Memory default="True" />
+    <GlobalRecordLimit value="0" />
+    <TempFiles default="True" />
+    <Annotation on="True" includeToolName="False" />
+    <ConvErrorLimit value="10" />
+    <ConvErrorLimit_Stop value="False" />
+    <CancelOnError value="False" />
+    <DisableBrowse value="False" />
+    <EnablePerformanceProfiling value="False" />
+    <DisableAllOutput value="False" />
+    <ShowAllMacroMessages value="False" />
+    <ShowConnectionStatusIsOn value="True" />
+    <ShowConnectionStatusOnlyWhenRunning value="True" />
+    <ZoomLevel value="0" />
+    <LayoutType>Horizontal</LayoutType>
+    <MetaInfo>
+      <NameIsFileName value="True" />
+      <Name>Extract HTML Table</Name>
+      <Description />
+      <RootToolName />
+      <ToolVersion />
+      <ToolInDb value="False" />
+      <CategoryName />
+      <SearchTags />
+      <Author />
+      <Company />
+      <Copyright />
+      <DescriptionLink actual="" displayed="" />
+      <Example>
+        <Description />
+        <File />
+      </Example>
+    </MetaInfo>
+    <Events>
+      <Enabled value="True" />
+    </Events>
+    <RuntimeProperties>
+      <Actions />
+      <Questions>
+        <Question>
+          <Type>Tab</Type>
+          <Description>Questions</Description>
+          <Name>Tab (41)</Name>
+          <ToolId value="41" />
+          <Questions />
+        </Question>
+      </Questions>
+      <ModuleType>Wizard</ModuleType>
+      <MacroCustomHelp value="False" />
+      <MacroDynamicOutputFields value="False" />
+      <MacroImageStd value="0" />
+      <MacroInputs />
+      <MacroOutputs />
+      <Wiz_CustomHelp value="False" />
+      <Wiz_CustomGraphic value="False" />
+      <Wiz_ShowOutput value="True" />
+      <Wiz_OpenOutputTools>
+        <Tool ToolId="21" Selected="True" />
+        <Tool ToolId="45" Selected="True" />
+        <Tool ToolId="79" Selected="False" />
+        <Tool ToolId="71" Selected="False" />
+      </Wiz_OpenOutputTools>
+      <Wiz_OutputMessage />
+      <Wiz_NoOutputFilesMessage />
+      <Wiz_ChainRunWizard />
+    </RuntimeProperties>
+  </Properties>
+</AlteryxDocument>
